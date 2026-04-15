@@ -69,7 +69,7 @@ export default function Result() {
   if (checkingAuth || loading) return <Spinner />;
   if (!data) return null;
 
-  const passed = data.score >= 4;
+  const passed = data.score >= 3;
   const percentage = Math.round((data.score / 6) * 100);
 
   // SVG circle progress
