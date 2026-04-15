@@ -1,0 +1,467 @@
+/* ============================================================
+   Result.module.css  –  brand: #1f773a (green) | #ffc200 (gold)
+   Font: 'Lora' (display) + 'Plus Jakarta Sans' (body)
+   ============================================================ */
+
+@import url("https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap");
+
+/* ── CSS Variables ── */
+:root {
+    --green: #1f773a;
+    --green-dark: #155429;
+    --green-light: #e8f5ee;
+    --gold: #ffc200;
+    --gold-dark: #e0aa00;
+    --gold-light: #fff8e1;
+    --text-primary: #0f2318;
+    --text-secondary: #4a6555;
+    --text-muted: #8fa897;
+    --white: #ffffff;
+    --radius-card: 20px;
+    --shadow-card: 0 24px 64px rgba(31, 119, 58, 0.18),
+        0 4px 16px rgba(0, 0, 0, 0.06);
+}
+
+/* ── Page wrapper ── */
+.page {
+    font-family: "Plus Jakarta Sans", sans-serif;
+    min-height: 100vh;
+    background: linear-gradient(145deg, #f0f9f3 0%, #fffdf0 60%, #f5f9f6 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Decorative blobs */
+.blobTopLeft {
+    position: fixed;
+    top: -120px;
+    left: -120px;
+    width: 380px;
+    height: 380px;
+    background: radial-gradient(circle, rgba(31, 119, 58, 0.12) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.blobBottomRight {
+    position: fixed;
+    bottom: -100px;
+    right: -100px;
+    width: 340px;
+    height: 340px;
+    background: radial-gradient(circle, rgba(255, 194, 0, 0.14) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+/* ── Card ── */
+.card {
+    width: 100%;
+    max-width: 460px;
+    background: var(--white);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+    overflow: hidden;
+    border: 1.5px solid rgba(31, 119, 58, 0.1);
+
+    opacity: 0;
+    transform: translateY(28px) scale(0.97);
+    transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cardVisible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+/* ── Header ── */
+.header {
+    background: var(--green);
+    padding: 2rem 2rem 1.75rem;
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+}
+
+/* Subtle geometric pattern overlay */
+.headerPattern {
+    position: absolute;
+    inset: 0;
+    background-image: repeating-linear-gradient(45deg,
+            rgba(255, 255, 255, 0.03) 0px,
+            rgba(255, 255, 255, 0.03) 1px,
+            transparent 1px,
+            transparent 16px),
+        repeating-linear-gradient(-45deg,
+            rgba(255, 255, 255, 0.03) 0px,
+            rgba(255, 255, 255, 0.03) 1px,
+            transparent 1px,
+            transparent 16px);
+    pointer-events: none;
+}
+
+.logoMark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    background: rgba(255, 194, 0, 0.15);
+    border: 1.5px solid rgba(255, 194, 0, 0.35);
+    border-radius: 12px;
+    margin-bottom: 0.75rem;
+}
+
+.headerEyebrow {
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.6);
+    margin: 0 0 0.3rem;
+}
+
+.headerTitle {
+    font-family: "Lora", serif;
+    font-size: 1.7rem;
+    font-weight: 700;
+    color: var(--white);
+    margin: 0;
+    letter-spacing: -0.01em;
+    position: relative;
+}
+
+/* Gold underline accent */
+.headerTitle::after {
+    content: "";
+    display: block;
+    width: 48px;
+    height: 3px;
+    background: var(--gold);
+    border-radius: 2px;
+    margin: 0.55rem auto 0;
+}
+
+/* ── Body ── */
+.body {
+    padding: 2rem 2rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+/* ── Score Ring ── */
+.scoreSection {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.scoreRingWrap {
+    position: relative;
+    width: 140px;
+    height: 140px;
+}
+
+.scoreRingSvg {
+    transform: none;
+}
+
+.progressArc {
+    transition: stroke-dashoffset 1.1s cubic-bezier(0.4, 0, 0.2, 1) 0.2s;
+}
+
+.scoreCenter {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+}
+
+.scoreNum {
+    font-family: "Lora", serif;
+    font-size: 2.6rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1;
+}
+
+.scoreDenom {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    align-self: flex-end;
+    margin-bottom: 0.5rem;
+}
+
+.percentLabel {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    letter-spacing: 0.05em;
+    margin: 0;
+    text-transform: uppercase;
+}
+
+/* ── Divider ── */
+.divider {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.dividerLine {
+    flex: 1;
+    height: 1px;
+    background: var(--green-light);
+}
+
+.dividerDot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--gold);
+    flex-shrink: 0;
+}
+
+/* ── Info Section ── */
+.infoSection {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.greetLabel {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin: 0;
+}
+
+.nameText {
+    font-family: "Lora", serif;
+    font-size: 1.35rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin: 0;
+}
+
+.badgePassed {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: var(--gold-light);
+    border: 1.5px solid rgba(255, 194, 0, 0.5);
+    color: #7a5800;
+    font-size: 0.82rem;
+    font-weight: 700;
+    padding: 0.45rem 1rem;
+    border-radius: 100px;
+    letter-spacing: 0.01em;
+}
+
+.badgeFailed {
+    display: inline-flex;
+    align-items: center;
+    background: var(--green-light);
+    border: 1.5px solid rgba(31, 119, 58, 0.25);
+    color: var(--green-dark);
+    font-size: 0.82rem;
+    font-weight: 700;
+    padding: 0.45rem 1rem;
+    border-radius: 100px;
+}
+
+/* ── Score Breakdown Bar ── */
+.breakdownWrap {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.breakdownTrack {
+    width: 100%;
+    height: 8px;
+    background: var(--green-light);
+    border-radius: 100px;
+    overflow: hidden;
+}
+
+.breakdownFill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--green) 0%, var(--gold) 100%);
+    border-radius: 100px;
+    transition: width 1.2s cubic-bezier(0.4, 0, 0.2, 1) 0.3s;
+}
+
+.breakdownLabels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    padding: 0 2px;
+}
+
+/* ── Actions ── */
+.actions {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+}
+
+.btnPrimary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    width: 100%;
+    padding: 0.85rem 1.5rem;
+
+    background: var(--green);
+    color: var(--white);
+
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+
+    letter-spacing: 0.01em;
+
+    transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+    box-shadow: 0 4px 16px rgba(31, 119, 58, 0.3);
+
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+
+/* Hover / Active */
+.btnPrimary:hover {
+    background: var(--green-dark);
+    box-shadow: 0 6px 22px rgba(31, 119, 58, 0.4);
+    transform: translateY(-1px);
+}
+
+.btnPrimary:active {
+    transform: translateY(0);
+}
+
+/* ✅ FIX: shimmer border layer (does NOT block content) */
+.btnPrimary::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 12px;
+
+    /* subtle shimmer border */
+    background: linear-gradient(90deg,
+            rgba(255, 194, 0, 0.35),
+            transparent 60%);
+
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* ✅ ensure icon + text stay above overlay */
+.btnPrimary>* {
+    position: relative;
+    z-index: 2;
+}
+
+.btnSecondary {
+    width: 100%;
+    padding: 0.85rem 1.5rem;
+    background: transparent;
+    color: var(--green);
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    border: 2px solid var(--green);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s, transform 0.15s;
+}
+
+.btnSecondary:hover {
+    background: var(--green);
+    color: var(--white);
+    transform: translateY(-1px);
+}
+
+.btnSecondary:active {
+    transform: translateY(0);
+}
+
+.btnGhost {
+    width: 100%;
+    padding: 0.7rem 1.5rem;
+    background: transparent;
+    color: var(--text-muted);
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.btnGhost:hover {
+    color: var(--text-secondary);
+}
+
+/* ── Footer ── */
+.footer {
+    background: var(--green-light);
+    border-top: 1.5px solid rgba(31, 119, 58, 0.1);
+    padding: 0.75rem 2rem;
+    text-align: center;
+}
+
+.footerText {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+}
+
+/* ── Responsive ── */
+@media (max-width: 480px) {
+    .header {
+        padding: 1.5rem 1.5rem 1.35rem;
+    }
+
+    .body {
+        padding: 1.5rem 1.5rem 1.25rem;
+    }
+
+    .headerTitle {
+        font-size: 1.45rem;
+    }
+
+    .scoreNum {
+        font-size: 2.2rem;
+    }
+}
