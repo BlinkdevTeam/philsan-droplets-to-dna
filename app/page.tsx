@@ -268,30 +268,52 @@ export default function Page() {
   // AUTH CHECK ON LOAD
   // ======================
   useEffect(() => {
-    const user = JSON.parse(localStorage.getItem("user") || "{}");
+    const raw = localStorage.getItem("user");
+    const user = raw ? JSON.parse(raw) : {};
 
-    const surveyDone = sessionStorage.getItem("survey_completed");
-    const quizDone = sessionStorage.getItem("quiz_completed");
-
-    if (!user.email) return;
-
-    const path = window.location.pathname;
-
-    if (quizDone === "true" && path !== "/result") {
-      router.replace("/result");
+    if (!user.email) {
+      setCheckingAuth(false);
       return;
     }
 
-    if (surveyDone === "true" && path !== "/quiz") {
-      router.replace("/quiz");
-      return;
-    }
+    const checkFlow = async () => {
+      try {
+        // 1. check quiz
+        const quizRes = await fetch("/api/get-result", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email: user.email }),
+        });
+        const quizData = await quizRes.json();
 
-    if (surveyDone !== "true" && path !== "/survey") {
-      router.replace("/survey");
-      return;
-    }
-  }, []);
+        if (quizData.success) {
+          router.replace("/result");
+          return;
+        }
+
+        // 2. check survey
+        const surveyRes = await fetch("/api/check-survey", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email: user.email }),
+        });
+        const surveyData = await surveyRes.json();
+
+        if (surveyData.exists) {
+          router.replace("/quiz");
+          return;
+        }
+
+        // ✅ allow user to stay on login page
+        setCheckingAuth(false);
+      } catch (err) {
+        console.error(err);
+        setCheckingAuth(false);
+      }
+    };
+
+    checkFlow();
+  }, [router]);
 
   // ======================
   // VERIFY EMAIL
