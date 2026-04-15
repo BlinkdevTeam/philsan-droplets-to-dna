@@ -342,7 +342,7 @@ export default function Page() {
       }
 
       if (!data.valid) {
-        setError("Email not found in our database.");
+        setError("Email not found.");
         return;
       }
 
