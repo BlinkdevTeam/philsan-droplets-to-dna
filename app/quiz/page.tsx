@@ -28,14 +28,44 @@ interface ApiQuizResponse {
 // ─── Constants ────────────────────────────────────────────────────────────────
 const QUESTIONS: Question[] = [
   {
-    q: "Palm oil variability increased due to?",
-    options: ["A", "B", "C", "D"],
+    q: "Which combination best explains why palm oil variability has increased in recent years?",
+    options: [
+      "A. Improved refining efficiency and lower demand",
+      "B. Higher antioxidant use and better storage",
+      "C. Replant lag, biodiesel mandates, climate shocks, and cost pressur",
+      "D. Reduced use of vegetable oils in feed",
+    ],
   },
-  { q: "Energy-diluting factor?", options: ["A", "B", "C", "D"] },
-  { q: "Main bottleneck after enzymes?", options: ["A", "B", "C", "D"] },
-  { q: "Bioemulsifiers improve intake?", options: ["True", "False"] },
-  { q: "FFA only energy source?", options: ["True", "False"] },
-  { q: "Nutrigenomics studies gene expression?", options: ["True", "False"] },
+  {
+    q: "Which of the following parameters is considered an energy-diluting factor in fats and oils?",
+    options: [
+      "A. Unsaturated to saturated fatty acid ratio",
+      "B. Free fatty acid (FFA) level",
+      "C. Moisture, impurities, and unsaponifiables (MIU)",
+      "D. Apparent metabolizable energy (AME)",
+    ],
+  },
+  {
+    q: "Based on the nutrient digestion and absorption slides, what is the main bottleneck after enzymes release nutrients?",
+    options: [
+      "A. Feed processing temperature",
+      "B. Microbial fermentation",
+      "C. Absorption capacity at the intestinal wall",
+      "D. Availability of bile salts",
+    ],
+  },
+  {
+    q: "Bio-emulsifiers mainly improve performance by increasing feed intake.",
+    options: ["True", "False"],
+  },
+  {
+    q: "Free fatty acids (FFA) act only as a nutritional energy source and do not influence oxidation.",
+    options: ["True", "False"],
+  },
+  {
+    q: "Nutrigenomics refers to the study of how nutrients influence gene expression related to nutrient absorption and gut function.",
+    options: ["True", "False"],
+  },
 ];
 
 // ─── Inline Spinner ───────────────────────────────────────────────────────────
